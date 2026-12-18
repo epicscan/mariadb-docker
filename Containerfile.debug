@@ -4,6 +4,7 @@ ARG BASE
 FROM $BASE
 
 RUN apt-get update \
+       && apt-get upgrade -y --no-install-recommends \
        && apt-get install -y linux-tools-common gdbserver gdb curl \
        && dpkg-query  --showformat='${Package},${Version},${Architecture}\n' --show | grep mariadb \
        | while IFS=, read  pkg version arch; do \
